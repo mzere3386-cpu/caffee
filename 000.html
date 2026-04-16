@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>چێشتخانەی نەورۆز</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800;900&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0b;
+            --bg-secondary: #131316;
+            --bg-tertiary: #1a1a1f;
+            --fg: #fafafa;
+            --fg-muted: #8a8a8f;
+            --accent: #f97316;
+            --accent-light: #fb923c;
+            --accent-dark: #ea580c;
+            --accent-glow: rgba(249, 115, 22, 0.25);
+            --card: #16161a;
+            --card-hover: #1e1e24;
+            --border: #27272a;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        [data-theme="light"] {
+            --bg: #fafaf9;
+            --bg-secondary: #f4f4f5;
+            --bg-tertiary: #e4e4e7;
+            --fg: #18181b;
+            --fg-muted: #71717a;
+            --accent: #ea580c;
+            --accent-light: #f97316;
+            --accent-dark: #c2410c;
+            --accent-glow: rgba(234, 88, 12, 0.15);
+            --card: #ffffff;
+            --card-hover: #fafaf9;
+            --border: #e4e4e7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background-color: var(--bg);
+            color: var(--fg);
+            min-height: 100vh;
+            min-height: 100dvh;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .font-logo {
+            font-family: 'Reem Kufi', sans-serif;
+        }
+
+        /* Background */
+        .bg-mesh {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-glow), transparent),
+                radial-gradient(ellipse 60% 40% at 100% 100%, rgba(249, 115, 22, 0.1), transparent);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .animate-fade-in { animation: fadeIn 0.3s ease forwards; }
+        .animate-scale-in { animation: scaleIn 0.3s ease forwards; }
+        .animate-slide-in { animation: slideIn 0.3s ease forwards; }
+        .animate-slide-out { animation: slideOut 0.3s ease forwards; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Cards */
+        .menu-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .menu-card:active {
+            transform: scale(0.98);
+        }
+
+        @media (hover: hover) {
+            .menu-card:hover {
+                transform: translateY(-4px);
+                border-color: var(--accent);
+                box-shadow: 0 20px 40px -15px var(--accent-glow);
+            }
+        }
+
+        .card-img {
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover .card-img {
+            transform: scale(1.08);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-family: inherit;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        @media (hover: hover) {
+            .btn-primary:hover {
+                box-shadow: 0 8px 25px var(--accent-glow);
+            }
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--fg);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 500;
+            font-family: inherit;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 44px;
+        }
+
+        .btn-secondary:active {
+            background: var(--bg-tertiary);
+        }
+
+        @media (hover: hover) {
+            .btn-secondary:hover {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+        }
+
+        .btn-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--fg);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-icon:active {
+            transform: scale(0.95);
+        }
+
+        @media (hover: hover) {
+            .btn-icon:hover {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+        }
+
+        /* Inputs */
+        .input-field {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--fg);
+            padding: 14px 16px;
+            border-radius: 12px;
+            width: 100%;
+            font-family: inherit;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            min-height: 52px;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .input-field::placeholder {
+            color: var(--fg-muted);
+        }
+
+        /* Category Tabs */
+        .category-tab {
+            padding: 10px 20px;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--fg-muted);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            min-height: 42px;
+        }
+
+        .category-tab:active {
+            transform: scale(0.97);
+        }
+
+        .category-tab.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        @media (hover: hover) {
+            .category-tab:hover:not(.active) {
+                color: var(--fg);
+                background: var(--bg-tertiary);
+            }
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: var(--bg);
+            transform: translateX(-100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 420px) {
+            .cart-sidebar {
+                inset: 0;
+                right: auto;
+                max-width: 400px;
+                border-right: 1px solid var(--border);
+            }
+        }
+
+        .cart-sidebar.open {
+            transform: translateX(0);
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            max-height: 90dvh;
+            overflow-y: auto;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.open .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-large .modal-content {
+            max-width: 800px;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 80px;
+            left: 16px;
+            right: 16px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        @media (min-width: 640px) {
+            .toast-container {
+                left: auto;
+                right: 20px;
+                max-width: 350px;
+            }
+        }
+
+        .toast {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 14px 18px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            pointer-events: auto;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .toast.success { border-right: 3px solid var(--success); }
+        .toast.error { border-right: 3px solid var(--error); }
+        .toast.warning { border-right: 3px solid var(--warning); }
+
+        /* Quantity */
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            padding: 4px;
+        }
+
+        .qty-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--fg);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .qty-btn:active {
+            transform: scale(0.95);
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        /* Image Upload */
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 14px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg-secondary);
+        }
+
+        .upload-zone:hover,
+        .upload-zone.dragover {
+            border-color: var(--accent);
+            background: rgba(249, 115, 22, 0.05);
+        }
+
+        /* Badge */
+        .badge {
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-food { background: rgba(249, 115, 22, 0.15); color: var(--accent-light); }
+        .badge-drinks { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .badge-desserts { background: rgba(236, 72, 153, 0.15); color: #f472b6; }
+
+        /* Cart Badge */
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            min-width: 20px;
+            height: 20px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+        }
+
+        /* Admin Table */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        .admin-table th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--fg-muted);
+        }
+
+        /* Helpers */
+        .hidden { display: none !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Safe Area */
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom, 16px);
+        }
+
+        /* Focus */
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Price */
+        .price {
+            font-weight: 700;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-mesh"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- Cart Overlay (Desktop) -->
+    <div class="cart-overlay hidden" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart-sidebar" id="cartSidebar" role="dialog">
+        <!-- Header -->
+        <div class="flex items-center justify-between p-4 border-b border-[var(--border)] bg-[var(--bg-secondary)]">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[var(--accent)] flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                </div>
+                <h2 class="text-lg font-bold" data-translate="cart">سەبەتە</h2>
+            </div>
+            <button class="btn-icon" onclick="toggleCart()" aria-label="داخستن">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div class="flex-1 overflow-y-auto p-4" id="cartItems"></div>
+
+        <!-- Footer -->
+        <div class="p-4 border-t border-[var(--border)] bg-[var(--bg-secondary)] safe-bottom">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-[var(--fg-muted)]" data-translate="total">کۆی گشتی</span>
+                <span class="text-xl font-bold price" id="cartTotal">0 دینار</span>
+            </div>
+            <button onclick="openCheckout()" class="btn-primary w-full text-base" id="checkoutBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+                <span data-translate="continue">بەردەوامبوون</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main App -->
+    <div class="relative z-10 min-h-screen pb-20">
+        <!-- Header -->
+        <header class="sticky top-0 z-50 bg-[var(--bg)]/90 backdrop-blur-xl border-b border-[var(--border)]">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="flex items-center justify-between h-16">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-dark)] flex items-center justify-center shadow-lg">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h1 class="font-logo text-lg sm:text-xl font-bold leading-tight" data-translate="restaurantName">چێشتخانەی نەورۆز</h1>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-2">
+                        <button class="btn-secondary text-sm px-3 py-2" onclick="toggleLanguage()" id="langBtn">العربية</button>
+                        <button class="btn-icon" onclick="toggleTheme()" id="themeBtn" aria-label="Theme">
+                            <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="5"/>
+                                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                            </svg>
+                        </button>
+                        <button class="btn-icon relative" onclick="toggleCart()" aria-label="سەبەتە">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                            </svg>
+                            <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+                        </button>
+                        <button class="btn-icon" onclick="openAdminLogin()" aria-label="بەڕێوەبەر">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <section class="px-4 py-8 text-center animate-fade-up">
+            <h1 class="font-logo text-3xl sm:text-4xl font-bold mb-2" data-translate="heroTitle">تامەوەی تایبەت</h1>
+            <p class="text-[var(--fg-muted)] max-w-md mx-auto" data-translate="heroSubtitle">فرە جۆری خواردنەکانمان تامێکی نەگۆڕ دەبەخشن</p>
+        </section>
+
+        <!-- Search & Categories -->
+        <section class="px-4 mb-6 animate-fade-up" style="animation-delay: 0.1s;">
+            <div class="max-w-6xl mx-auto">
+                <!-- Search -->
+                <div class="relative mb-4">
+                    <svg class="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--fg-muted)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="searchInput" class="input-field" oninput="filterMenu()" data-placeholder="searchPlaceholder" placeholder="">
+                </div>
+                <!-- Categories -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2" id="categoryTabs">
+                    <button class="category-tab active" data-cat="all" onclick="setCategory('all')" data-translate="all">هەموو</button>
+                    <button class="category-tab" data-cat="food" onclick="setCategory('food')" data-translate="food">خواردن</button>
+                    <button class="category-tab" data-cat="drinks" onclick="setCategory('drinks')" data-translate="drinks">خواردنەوە</button>
+                    <button class="category-tab" data-cat="desserts" onclick="setCategory('desserts')" data-translate="desserts">شیرینی</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Grid -->
+        <section class="px-4">
+            <div class="max-w-6xl mx-auto">
+                <div id="menuGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+                <div id="emptyState" class="hidden text-center py-16">
+                    <div class="w-16 h-16 rounded-full bg-[var(--bg-secondary)] mx-auto mb-4 flex items-center justify-center">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                        </svg>
+                    </div>
+                    <p class="text-[var(--fg-muted)]" data-translate="noResults">هیچ ئەنجامێک نەدۆزرایەوە</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="p-5 border-b border-[var(--border)] flex items-center justify-between">
+                <h2 class="font-bold text-lg" data-translate="checkout">تەواوکردنی داواکاری</h2>
+                <button class="btn-icon" onclick="closeModal('checkoutModal')" style="width:36px;height:36px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-5">
+                <!-- Order Summary -->
+                <div class="mb-5 p-4 bg-[var(--bg-secondary)] rounded-xl">
+                    <h3 class="font-semibold mb-3" data-translate="orderSummary">پوختەی داواکاری</h3>
+                    <div id="checkoutItems" class="space-y-2 max-h-40 overflow-y-auto mb-3"></div>
+                    <div class="flex justify-between items-center pt-3 border-t border-[var(--border)]">
+                        <span class="text-[var(--fg-muted)]" data-translate="total">کۆی گشتی</span>
+                        <span class="text-lg font-bold price" id="checkoutTotal">0 دینار</span>
+                    </div>
+                </div>
+                <!-- Phone Input -->
+                <div class="mb-5">
+                    <label class="block text-sm font-medium mb-2" data-translate="phoneLabel">ژمارەی مۆبایل</label>
+                    <div class="flex gap-2">
+                        <span class="flex items-center px-4 bg-[var(--bg-tertiary)] border border-[var(--border)] rounded-xl text-[var(--fg-muted)]">+964</span>
+                        <input type="tel" id="phoneInput" class="input-field flex-1" placeholder="7XXXXXXXX" maxlength="10" pattern="[0-9]*" inputmode="numeric">
+                    </div>
+                    <p class="text-xs text-[var(--fg-muted)] mt-2" data-translate="phoneHint">ژمارە بە 7 دەست پێبکات (بێ +964)</p>
+                </div>
+                <button onclick="submitOrder()" class="btn-primary w-full">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    <span data-translate="sendOrder">ناردنی داواکاری</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content p-6">
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-[var(--accent)] mx-auto mb-3 flex items-center justify-center">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+                    </svg>
+                </div>
+                <h2 class="font-bold text-lg" data-translate="adminLogin">چوونەژوورەوە</h2>
+            </div>
+            <form onsubmit="handleAdminLogin(event)">
+                <input type="password" id="adminPass" class="input-field mb-4" data-placeholder="password" placeholder="">
+                <div class="flex gap-3">
+                    <button type="button" class="btn-secondary flex-1" onclick="closeModal('adminLoginModal')" data-translate="cancel">هەڵوەشاندنەوە</button>
+                    <button type="submit" class="btn-primary flex-1" data-translate="login">چوونەژوورەوە</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal modal-large" id="adminPanelModal">
+        <div class="modal-content">
+            <div class="p-4 border-b border-[var(--border)] flex items-center justify-between">
+                <h2 class="font-bold" data-translate="adminPanel">بەشی بەڕێوەبەر</h2>
+                <div class="flex gap-2">
+                    <button class="btn-secondary text-xs px-3 py-2" onclick="openChangePassword()" data-translate="changePassword">گۆڕینی تێپەڕەوشە</button>
+                    <button class="btn-icon" onclick="closeModal('adminPanelModal')" style="width:36px;height:36px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6L6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="p-4 border-b border-[var(--border)]">
+                <button class="btn-primary" onclick="openItemForm()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    <span data-translate="addItem">زیادکردن</span>
+                </button>
+            </div>
+            <div class="p-4 overflow-x-auto">
+                <table class="admin-table">
+                    <thead><tr>
+                        <th data-translate="image">وێنە</th>
+                        <th data-translate="name">ناو</th>
+                        <th data-translate="category">پۆل</th>
+                        <th data-translate="price">نرخ</th>
+                        <th data-translate="actions">کردار</th>
+                    </tr></thead>
+                    <tbody id="adminTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Item Form Modal -->
+    <div class="modal" id="itemFormModal">
+        <div class="modal-content max-h-[95vh]">
+            <div class="p-4 border-b border-[var(--border)] flex items-center justify-between">
+                <h2 class="font-bold" id="itemFormTitle" data-translate="addItem">زیادکردنی دەمەوە</h2>
+                <button class="btn-icon" onclick="closeModal('itemFormModal')" style="width:36px;height:36px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <form onsubmit="saveItem(event)" id="itemForm" class="p-4 space-y-4">
+                <input type="hidden" id="itemId">
+                
+                <!-- Image Upload -->
+                <div>
+                    <label class="block text-sm font-medium mb-2" data-translate="image">وێنە</label>
+                    <div class="upload-zone" id="uploadZone" onclick="document.getElementById('itemImage').click()">
+                        <input type="file" id="itemImage" accept="image/*" class="hidden" onchange="previewImage(event)">
+                        <svg class="mx-auto mb-2 text-[var(--fg-muted)]" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                        <p class="text-sm text-[var(--fg-muted)]" data-translate="uploadHint">کرتە بکە یان وێنە ڕابکێشە</p>
+                    </div>
+                    <img id="imagePreview" class="w-full h-36 object-cover rounded-xl mt-3 hidden">
+                </div>
+
+                <!-- Image Size Control -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium mb-2" data-translate="imgHeight">بەرزی وێنە</label>
+                        <select id="imgHeight" class="input-field">
+                            <option value="32">بچووک (128px)</option>
+                            <option value="36" selected>ناوەند (144px)</option>
+                            <option value="44">گەورە (176px)</option>
+                            <option value="52">زۆر گەورە (208px)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2" data-translate="imgFit">شێوازی وێنە</label>
+                        <select id="imgFit" class="input-field">
+                            <option value="cover" selected>پڕ</option>
+                            <option value="contain">لەناو</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Names -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">ناو (کوردی)</label>
+                        <input type="text" id="itemNameKu" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">ناو (عەرەبی)</label>
+                        <input type="text" id="itemNameAr" class="input-field" required>
+                    </div>
+                </div>
+
+                <!-- Descriptions -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium mb-2" data-translate="desc">وەسف (کوردی)</label>
+                        <textarea id="itemDescKu" class="input-field" rows="2" required></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">وەسف (عەرەبی)</label>
+                        <textarea id="itemDescAr" class="input-field" rows="2" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Price & Category -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium mb-2" data-translate="price">نرخ (دینار)</label>
+                        <input type="number" id="itemPrice" class="input-field" min="0" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2" data-translate="category">پۆل</label>
+                        <select id="itemCat" class="input-field">
+                            <option value="food" data-translate="food">خواردن</option>
+                            <option value="drinks" data-translate="drinks">خواردنەوە</option>
+                            <option value="desserts" data-translate="desserts">شیرینی</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" class="btn-secondary flex-1" onclick="closeModal('itemFormModal')" data-translate="cancel">هەڵوەشاندنەوە</button>
+                    <button type="submit" class="btn-primary flex-1" data-translate="save">پاشەکەوتکردن</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal" id="changePassModal">
+        <div class="modal-content p-6">
+            <h2 class="font-bold text-lg mb-5" data-translate="changePassword">گۆڕینی تێپەڕەوشە</h2>
+            <form onsubmit="changePassword(event)">
+                <input type="password" id="currentPass" class="input-field mb-3" data-placeholder="currentPassword" placeholder="">
+                <input type="password" id="newPass" class="input-field mb-3" data-placeholder="newPassword" placeholder="">
+                <input type="password" id="confirmPass" class="input-field mb-4" data-placeholder="confirmPassword" placeholder="">
+                <div class="flex gap-3">
+                    <button type="button" class="btn-secondary flex-1" onclick="closeModal('changePassModal')" data-translate="cancel">هەڵوەشاندنەوە</button>
+                    <button type="submit" class="btn-primary flex-1" data-translate="save">پاشەکەوتکردن</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content p-8 text-center">
+            <div class="w-16 h-16 rounded-full bg-[var(--success)] mx-auto mb-4 flex items-center justify-center">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+            <h2 class="font-bold text-xl mb-2" data-translate="orderSent">داواکاریەکەت نێردرا</h2>
+            <p class="text-[var(--fg-muted)] mb-5" data-translate="orderMsg">کاپتن بەم زووانە پەیوەندیت پێوە دەکات</p>
+            <button class="btn-primary" onclick="closeModal('successModal')" data-translate="close">داخستن</button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // TRANSLATIONS
+        // ============================================
+        const T = {
+            ku: {
+                restaurantName: 'چێشتخانەی نەورۆز',
+                heroTitle: 'تامەوەی تایبەت',
+                heroSubtitle: 'فرە جۆری خواردنەکانمان تامێکی نەگۆڕ دەبەخشن',
+                searchPlaceholder: 'گەڕان...',
+                all: 'هەموو', food: 'خواردن', drinks: 'خواردنەوە', desserts: 'شیرینی',
+                cart: 'سەبەتە', total: 'کۆی گشتی', continue: 'بەردەوامبوون',
+                checkout: 'تەواوکردنی داواکاری', orderSummary: 'پوختەی داواکاری',
+                phoneLabel: 'ژمارەی مۆبایل', phoneHint: 'ژمارە بە 7 دەست پێبکات (بێ +964)',
+                sendOrder: 'ناردنی داواکاری', orderSent: 'داواکاریەکەت نێردرا',
+                orderMsg: 'کاپتن بەم زووانە پەیوەندیت پێوە دەکات',
+                adminLogin: 'چوونەژوورەوە', password: 'تێپەڕەوشە',
+                cancel: 'هەڵوەشاندنەوە', login: 'چوونەژوورەوە',
+                adminPanel: 'بەشی بەڕێوەبەر', changePassword: 'گۆڕینی تێپەڕەوشە',
+                addItem: 'زیادکردن', editItem: 'دەستکاری',
+                image: 'وێنە', name: 'ناو', category: 'پۆل', price: 'نرخ', actions: 'کردار',
+                uploadHint: 'کرتە بکە یان وێنە ڕابکێشە', desc: 'وەسف', save: 'پاشەکەوتکردن',
+                currentPassword: 'تێپەڕەوشەی ئێستا', newPassword: 'تێپەڕەوشەی نوێ',
+                confirmPassword: 'دووبارەکردنەوەی تێپەڕەوشە',
+                imgHeight: 'بەرزی وێنە', imgFit: 'شێوازی وێنە',
+                noResults: 'هیچ ئەنجامێک نەدۆزرایەوە', emptyCart: 'سەبەتەت بەتاڵە',
+                dinar: 'دینار', quantity: 'بڕ', close: 'داخستن',
+                itemAdded: 'زیادکرا بۆ سەبەتە', itemRemoved: 'لابرا', itemSaved: 'پاشەکەوتکرا',
+                loginSuccess: 'چوونەژوورەوە سەرکەوتوو', loginError: 'تێپەڕەوشە هەڵەیە',
+                passChanged: 'تێپەڕەوشە گۆڕدرا', passError: 'تێپەڕەوشەی ئێستا هەڵەیە',
+                passMismatch: 'تێپەڕەوشەکان وەک یەک نین', confirmDelete: 'دڵنیایت لە سڕینەوە؟',
+                phoneRequired: 'تکایە ژمارەی مۆبایل بنووسە', phoneInvalid: 'ژمارەی مۆبایل هەڵەیە',
+                emptyCartError: 'سەبەتەت بەتاڵە'
+            },
+            ar: {
+                restaurantName: 'مطعم نوروز',
+                heroTitle: 'نكهة لا تُنسى',
+                heroSubtitle: 'تنوع أطباقنا يمنحك طعماً مميزاً',
+                searchPlaceholder: 'بحث...',
+                all: 'الكل', food: 'طعام', drinks: 'مشروبات', desserts: 'حلويات',
+                cart: 'السلة', total: 'المجموع الكلي', continue: 'متابعة',
+                checkout: 'إتمام الطلب', orderSummary: 'ملخص الطلب',
+                phoneLabel: 'رقم الهاتف', phoneHint: 'ابدأ الرقم بـ 7 (بدون +964)',
+                sendOrder: 'إرسال الطلب', orderSent: 'تم إرسال طلبك',
+                orderMsg: 'سيتواصل معك الكابتن قريباً',
+                adminLogin: 'دخول المدير', password: 'كلمة المرور',
+                cancel: 'إلغاء', login: 'دخول',
+                adminPanel: 'لوحة التحكم', changePassword: 'تغيير كلمة المرور',
+                addItem: 'إضافة', editItem: 'تعديل',
+                image: 'الصورة', name: 'الاسم', category: 'الفئة', price: 'السعر', actions: 'إجراءات',
+                uploadHint: 'انقر أو اسحب الصورة', desc: 'الوصف', save: 'حفظ',
+                currentPassword: 'كلمة المرور الحالية', newPassword: 'كلمة المرور الجديدة',
+                confirmPassword: 'تأكيد كلمة المرور',
+                imgHeight: 'ارتفاع الصورة', imgFit: 'نمط الصورة',
+                noResults: 'لا توجد نتائج', emptyCart: 'سلتك فارغة',
+                dinar: 'دينار', quantity: 'الكمية', close: 'إغلاق',
+                itemAdded: 'تمت الإضافة', itemRemoved: 'تم الحذف', itemSaved: 'تم الحفظ',
+                loginSuccess: 'تم الدخول بنجاح', loginError: 'كلمة المرور خاطئة',
+                passChanged: 'تم تغيير كلمة المرور', passError: 'كلمة المرور الحالية خاطئة',
+                passMismatch: 'كلمات المرور غير متطابقة', confirmDelete: 'هل أنت متأكد من الحذف؟',
+                phoneRequired: 'الرجاء إدخال رقم الهاتف', phoneInvalid: 'رقم الهاتف غير صحيح',
+                emptyCartError: 'السلة فارغة'
+            }
+        };
+
+        // ============================================
+        // DEFAULT DATA
+        // ============================================
+        const defaultMenu = [
+            { id: 1, nameKu: 'بریانی کوردی', nameAr: 'برياني كردي', descKu: 'بریانی تایبەت بە گۆشتی بەراز', descAr: 'برياني خاص مع لحم الضأن', price: 8500, cat: 'food', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&h=300&fit=crop', imgH: 36, imgFit: 'cover' },
+            { id: 2, nameKu: 'کەباب', nameAr: 'كباب', descKu: 'کەباب تازە لەسەر ئاگر', descAr: 'كباب طازج على الفحم', price: 12000, cat: 'food', img: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400&h=300&fit=crop', imgH: 36, imgFit: 'cover' },
+            { id: 3, nameKu: 'چای کوردی', nameAr: 'شاي كردي', descKu: 'چای ڕەشی تایبەت', descAr: 'شاي أسود خاص', price: 500, cat: 'drinks', img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop', imgH: 36, imgFit: 'cover' },
+            { id: 4, nameKu: 'شەرەبتی ماست', nameAr: 'شراب اللبن', descKu: 'ماستی تازە لەگەڵ ساردە', descAr: 'لبن رايب طازج', price: 2000, cat: 'drinks', img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=300&fit=crop', imgH: 36, imgFit: 'cover' },
+            { id: 5, nameKu: 'بەقلەوە', nameAr: 'بقلاوة', descKu: 'شیرینی تایبەت بە پستە', descAr: 'حلويات بالفستق', price: 6000, cat: 'desserts', img: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?w=400&h=300&fit=crop', imgH: 36, imgFit: 'cover' },
+            { id: 6, nameKu: 'کەتڵێت', nameAr: 'كتلت', descKu: 'کەتڵێتی ماکیان', descAr: 'كتلت دجاج', price: 7500, cat: 'food', img: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?w=400&h=300&fit=crop', imgH: 36, imgFit: 'cover' }
+        ];
+
+        // ============================================
+        // STATE
+        // ============================================
+        let lang = 'ku';
+        let cat = 'all';
+        let cart = [];
+        let isAdmin = false;
+
+        // ============================================
+        // STORAGE
+        // ============================================
+        const getData = (key, def) => { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch { return def; } };
+        const setData = (key, val) => localStorage.setItem(key, JSON.stringify(val));
+        const getMenu = () => getData('menu', defaultMenu);
+        const setMenu = (m) => setData('menu', m);
+        const getPass = () => localStorage.getItem('adminPass') || '0000';
+        const setPass = (p) => localStorage.setItem('adminPass', p);
+        const getTheme = () => localStorage.getItem('theme') || 'dark';
+        const setTheme = (t) => localStorage.setItem('theme', t);
+
+        // ============================================
+        // HELPERS
+        // ============================================
+        const t = (k) => T[lang][k] || k;
+        const fmt = (n) => n.toLocaleString() + ' ' + t('dinar');
+
+        // ============================================
+        // TRANSLATION
+        // ============================================
+        function updateLang() {
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const k = el.getAttribute('data-translate');
+                if (T[lang][k]) el.textContent = T[lang][k];
+            });
+            document.querySelectorAll('[data-placeholder]').forEach(el => {
+                const k = el.getAttribute('data-placeholder');
+                if (T[lang][k]) el.placeholder = T[lang][k];
+            });
+            document.getElementById('langBtn').textContent = lang === 'ku' ? 'العربية' : 'كوردی';
+            document.documentElement.lang = lang === 'ku' ? 'ku' : 'ar';
+        }
+
+        function toggleLanguage() {
+            lang = lang === 'ku' ? 'ar' : 'ku';
+            localStorage.setItem('lang', lang);
+            updateLang();
+            renderMenu();
+            renderCart();
+            if (isAdmin) renderAdmin();
+        }
+
+        // ============================================
+        // THEME
+        // ============================================
+        function initTheme() {
+            document.documentElement.setAttribute('data-theme', getTheme());
+            updateThemeIcon();
+        }
+
+        function toggleTheme() {
+            const th = getTheme() === 'dark' ? 'light' : 'dark';
+            setTheme(th);
+            document.documentElement.setAttribute('data-theme', th);
+            updateThemeIcon();
+        }
+
+        function updateThemeIcon() {
+            const icon = document.getElementById('themeIcon');
+            const isDark = getTheme() === 'dark';
+            icon.innerHTML = isDark
+                ? '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>'
+                : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
+
+        // ============================================
+        // MENU
+        // ============================================
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            const empty = document.getElementById('emptyState');
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            let items = getMenu();
+
+            if (cat !== 'all') items = items.filter(i => i.cat === cat);
+            if (search) items = items.filter(i => {
+                const n = lang === 'ku' ? i.nameKu : i.nameAr;
+                const d = lang === 'ku' ? i.descKu : i.descAr;
+                return n.toLowerCase().includes(search) || d.toLowerCase().includes(search);
+            });
+
+            if (!items.length) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = items.map((item, idx) => {
+                const n = lang === 'ku' ? item.nameKu : item.nameAr;
+                const d = lang === 'ku' ? item.descKu : item.descAr;
+                const badge = item.cat === 'food' ? 'badge-food' : item.cat === 'drinks' ? 'badge-drinks' : 'badge-desserts';
+                const h = item.imgH || 36;
+                const fit = item.imgFit || 'cover';
+
+                return `
+                    <div class="menu-card animate-fade-up" style="animation-delay:${Math.min(idx * 0.05, 0.3)}s">
+                        <div class="relative overflow-hidden" style="height:${h * 4}px">
+                            <img src="${item.img}" alt="${n}" class="card-img w-full h-full" style="object-fit:${fit}" loading="lazy">
+                            <span class="badge ${badge} absolute top-2 right-2">${t(item.cat)}</span>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="font-semibold text-sm mb-1 truncate">${n}</h3>
+                            <p class="text-xs text-[var(--fg-muted)] mb-2 line-clamp-2">${d}</p>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="price text-sm">${fmt(item.price)}</span>
+                                <button onclick="addToCart(${item.id})" class="btn-primary text-xs py-2 px-3">${t('addItem')}</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterMenu() { renderMenu(); }
+
+        function setCategory(c) {
+            cat = c;
+            document.querySelectorAll('.category-tab').forEach(t => {
+                t.classList.toggle('active', t.dataset.cat === c);
+            });
+            renderMenu();
+        }
+
+        // ============================================
+        // CART
+        // ============================================
+        function addToCart(id) {
+            const items = getMenu();
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+
+            const existing = cart.find(c => c.id === id);
+            if (existing) existing.qty++;
+            else cart.push({ ...item, qty: 1 });
+
+            updateCartBadge();
+            toast(t('itemAdded'), 'success');
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            updateCartBadge();
+            renderCart();
+        }
+
+        function updateQty(id, d) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+            item.qty += d;
+            if (item.qty <= 0) { removeFromCart(id); return; }
+            updateCartBadge();
+            renderCart();
+        }
+
+        function updateCartBadge() {
+            const badge = document.getElementById('cartBadge');
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            badge.textContent = count;
+            badge.style.display = count > 0 ? 'flex' : 'none';
+        }
+
+        function getCartTotal() {
+            return cart.reduce((s, i) => s + (i.price * i.qty), 0);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItems');
+            const total = document.getElementById('cartTotal');
+
+            if (!cart.length) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <div class="w-16 h-16 rounded-full bg-[var(--bg-secondary)] mx-auto mb-3 flex items-center justify-center">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                            </svg>
+                        </div>
+                        <p class="text-[var(--fg-muted)]">${t('emptyCart')}</p>
+                    </div>
+                `;
+                total.textContent = fmt(0);
+                return;
+            }
+
+            container.innerHTML = cart.map(i => {
+                const n = lang === 'ku' ? i.nameKu : i.nameAr;
+                return `
+                    <div class="flex gap-3 p-3 bg-[var(--bg-secondary)] rounded-xl mb-3">
+                        <img src="${i.img}" alt="${n}" class="w-16 h-16 rounded-lg object-cover flex-shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-medium text-sm truncate">${n}</h4>
+                            <p class="text-xs price mb-2">${fmt(i.price)}</p>
+                            <div class="flex items-center justify-between">
+                                <div class="quantity-control">
+                                    <button class="qty-btn" onclick="updateQty(${i.id},-1)">−</button>
+                                    <span class="w-8 text-center text-sm">${i.qty}</span>
+                                    <button class="qty-btn" onclick="updateQty(${i.id},1)">+</button>
+                                </div>
+                                <button onclick="removeFromCart(${i.id})" class="text-[var(--error)] p-1.5 rounded-lg hover:bg-[var(--error)]/10">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            total.textContent = fmt(getCartTotal());
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            const isOpen = sidebar.classList.toggle('open');
+            if (window.innerWidth >= 420) {
+                overlay.classList.toggle('hidden', !isOpen);
+                overlay.classList.toggle('open', isOpen);
+            }
+            if (isOpen) renderCart();
+        }
+
+        // ============================================
+        // CHECKOUT
+        // ============================================
+        function openCheckout() {
+            if (!cart.length) { toast(t('emptyCartError'), 'warning'); return; }
+            
+            // Render checkout items
+            const itemsEl = document.getElementById('checkoutItems');
+            itemsEl.innerHTML = cart.map(i => {
+                const n = lang === 'ku' ? i.nameKu : i.nameAr;
+                return `<div class="flex justify-between text-sm">
+                    <span>${n} × ${i.qty}</span>
+                    <span class="price">${fmt(i.price * i.qty)}</span>
+                </div>`;
+            }).join('');
+            document.getElementById('checkoutTotal').textContent = fmt(getCartTotal());
+            
+            openModal('checkoutModal');
+        }
+
+        function submitOrder() {
+            const phone = document.getElementById('phoneInput').value.trim();
+            
+            if (!phone) { toast(t('phoneRequired'), 'warning'); return; }
+            if (!/^7\d{9}$/.test(phone)) { toast(t('phoneInvalid'), 'error'); return; }
+
+            const total = getCartTotal();
+            let msg = `🍽️ *${t('orderSummary')}*\n`;
+            msg += `━━━━━━━━━━━━━━━\n\n`;
+            cart.forEach((i, idx) => {
+                const n = lang === 'ku' ? i.nameKu : i.nameAr;
+                msg += `${idx + 1}. ${n}\n`;
+                msg += `   ${t('quantity')}: ${i.qty}\n`;
+                msg += `   ${t('price')}: ${fmt(i.price * i.qty)}\n\n`;
+            });
+            msg += `━━━━━━━━━━━━━━━\n`;
+            msg += `💰 *${t('total')}: ${fmt(total)}*\n\n`;
+            msg += `📱 ${t('phoneLabel')}: +964${phone}`;
+
+            const url = `https://wa.me/9647516968?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+
+            // Clear
+            cart = [];
+            updateCartBadge();
+            closeModal('checkoutModal');
+            toggleCart();
+            
+            setTimeout(() => openModal('successModal'), 400);
+        }
+
+        // ============================================
+        // ADMIN
+        // ============================================
+        function openAdminLogin() {
+            if (isAdmin) { openModal('adminPanelModal'); renderAdmin(); }
+            else openModal('adminLoginModal');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const p = document.getElementById('adminPass').value;
+            if (p === getPass()) {
+                isAdmin = true;
+                closeModal('adminLoginModal');
+                openModal('adminPanelModal');
+                renderAdmin();
+                toast(t('loginSuccess'), 'success');
+            } else {
+                toast(t('loginError'), 'error');
+            }
+            document.getElementById('adminPass').value = '';
+        }
+
+        function renderAdmin() {
+            const tbody = document.getElementById('adminTable');
+            const items = getMenu();
+            tbody.innerHTML = items.map(i => {
+                const n = lang === 'ku' ? i.nameKu : i.nameAr;
+                return `
+                    <tr>
+                        <td><img src="${i.img}" alt="${n}" class="w-10 h-10 rounded-lg object-cover"></td>
+                        <td class="text-sm">${n}</td>
+                        <td class="text-sm">${t(i.cat)}</td>
+                        <td class="text-sm price">${fmt(i.price)}</td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button onclick="editItem(${i.id})" class="btn-icon" style="width:32px;height:32px;">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                                        <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                    </svg>
+                                </button>
+                                <button onclick="deleteItem(${i.id})" class="btn-icon" style="width:32px;height:32px;color:var(--error);">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openItemForm(id = null) {
+            const title = document.getElementById('itemFormTitle');
+            title.textContent = id ? t('editItem') : t('addItem');
+            document.getElementById('itemForm').reset();
+            document.getElementById('itemId').value = id || '';
+            document.getElementById('imagePreview').classList.add('hidden');
+
+            if (id) {
+                const item = getMenu().find(i => i.id === id);
+                if (item) {
+                    document.getElementById('itemNameKu').value = item.nameKu;
+                    document.getElementById('itemNameAr').value = item.nameAr;
+                    document.getElementById('itemDescKu').value = item.descKu;
+                    document.getElementById('itemDescAr').value = item.descAr;
+                    document.getElementById('itemPrice').value = item.price;
+                    document.getElementById('itemCat').value = item.cat;
+                    document.getElementById('imgHeight').value = item.imgH || 36;
+                    document.getElementById('imgFit').value = item.imgFit || 'cover';
+                    if (item.img) {
+                        document.getElementById('imagePreview').src = item.img;
+                        document.getElementById('imagePreview').classList.remove('hidden');
+                    }
+                }
+            }
+            openModal('itemFormModal');
+        }
+
+        function editItem(id) { openItemForm(id); }
+
+        function saveItem(e) {
+            e.preventDefault();
+            const id = document.getElementById('itemId').value;
+            const preview = document.getElementById('imagePreview');
+
+            const data = {
+                nameKu: document.getElementById('itemNameKu').value,
+                nameAr: document.getElementById('itemNameAr').value,
+                descKu: document.getElementById('itemDescKu').value,
+                descAr: document.getElementById('itemDescAr').value,
+                price: parseInt(document.getElementById('itemPrice').value) || 0,
+                cat: document.getElementById('itemCat').value,
+                imgH: parseInt(document.getElementById('imgHeight').value) || 36,
+                imgFit: document.getElementById('imgFit').value,
+                img: preview.src || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop'
+            };
+
+            let items = getMenu();
+            if (id) {
+                const idx = items.findIndex(i => i.id === parseInt(id));
+                if (idx > -1) items[idx] = { ...items[idx], ...data };
+            } else {
+                const newId = items.length ? Math.max(...items.map(i => i.id)) + 1 : 1;
+                items.push({ id: newId, ...data });
+            }
+
+            setMenu(items);
+            closeModal('itemFormModal');
+            renderMenu();
+            renderAdmin();
+            toast(t('itemSaved'), 'success');
+        }
+
+        function deleteItem(id) {
+            if (!confirm(t('confirmDelete'))) return;
+            let items = getMenu().filter(i => i.id !== id);
+            setMenu(items);
+            renderMenu();
+            renderAdmin();
+            toast(t('itemRemoved'), 'success');
+        }
+
+        function previewImage(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const preview = document.getElementById('imagePreview');
+                preview.src = ev.target.result;
+                preview.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openChangePassword() {
+            openModal('changePassModal');
+        }
+
+        function changePassword(e) {
+            e.preventDefault();
+            const curr = document.getElementById('currentPass').value;
+            const newP = document.getElementById('newPass').value;
+            const conf = document.getElementById('confirmPass').value;
+
+            if (curr !== getPass()) { toast(t('passError'), 'error'); return; }
+            if (newP !== conf) { toast(t('passMismatch'), 'error'); return; }
+
+            setPass(newP);
+            closeModal('changePassModal');
+            toast(t('passChanged'), 'success');
+            document.getElementById('currentPass').value = '';
+            document.getElementById('newPass').value = '';
+            document.getElementById('confirmPass').value = '';
+        }
+
+        // ============================================
+        // MODALS
+        // ============================================
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
+                document.body.style.overflow = '';
+            }
+        });
+
+        // ============================================
+        // TOAST
+        // ============================================
+        function toast(msg, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            
+            const iconColor = type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--error)' : 'var(--warning)';
+            const iconPath = type === 'success' ? '<polyline points="20 6 9 17 4 12"/>' 
+                          : type === 'error' ? '<path d="M18 6L6 18M6 6l12 12"/>' 
+                          : '<path d="M12 9v4M12 17h.01"/>';
+
+            el.innerHTML = `
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${iconColor}" stroke-width="2">${iconPath}</svg>
+                <span class="text-sm">${msg}</span>
+            `;
+            container.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-10px)'; setTimeout(() => el.remove(), 300); }, 3000);
+        }
+
+        // ============================================
+        // DRAG & DROP
+        // ============================================
+        const uploadZone = document.getElementById('uploadZone');
+        if (uploadZone) {
+            ['dragover', 'dragenter'].forEach(ev => {
+                uploadZone.addEventListener(ev, (e) => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+            });
+            ['dragleave', 'drop'].forEach(ev => {
+                uploadZone.addEventListener(ev, (e) => { e.preventDefault(); uploadZone.classList.remove('dragover'); });
+            });
+            uploadZone.addEventListener('drop', (e) => {
+                const file = e.dataTransfer.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const preview = document.getElementById('imagePreview');
+                        preview.src = ev.target.result;
+                        preview.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // ============================================
+        // INIT
+        // ============================================
+        function init() {
+            lang = localStorage.getItem('lang') || 'ku';
+            initTheme();
+            updateLang();
+            renderMenu();
+            updateCartBadge();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
